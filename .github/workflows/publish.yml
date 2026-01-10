@@ -2,7 +2,13 @@ name: Publish to npm
 
 on:
   release:
-    types: [created]
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (for reference only)'
+        required: false
+        default: 'latest'
 
 permissions:
   contents: read
