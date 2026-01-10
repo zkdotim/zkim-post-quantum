@@ -38,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Package: `@zkim-platform/post-quantum`
 - License: MIT
-- Node.js: >= 18.0.0
+- Node.js: >= 20.0.0
 - TypeScript: >= 5.0.0
 
 ### Dependencies
