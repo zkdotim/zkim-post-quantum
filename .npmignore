@@ -1,0 +1,33 @@
+# Source files (only dist is published)
+src/
+tests/
+examples/
+wiki/
+scripts/
+
+# Configuration files
+tsconfig.json
+tsup.config.ts
+jest.config.cjs
+eslint.config.js
+.prettierrc.json
+
+# Development files
+.gitignore
+.npmignore
+*.md
+!README.md
+!CHANGELOG.md
+
+# Build artifacts
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# GitHub config
+.github/

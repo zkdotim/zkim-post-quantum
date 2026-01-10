@@ -1,0 +1,83 @@
+name: Validate Package Isolation
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+jobs:
+  validate-isolation:
+    name: Validate Package Isolation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Check for monorepo imports
+        run: |
+          echo "🔍 Scanning for monorepo imports..."
+          
+          # Check for @/ absolute imports (monorepo pattern)
+          MONOREPO_IMPORTS=$(grep -r "from ['\"]@/" src tests examples --include="*.ts" --include="*.tsx" 2>/dev/null | grep -v "//" | grep -v "^\s*\*" | grep -v "@zkim-platform" || true)
+          if [ -n "$MONOREPO_IMPORTS" ]; then
+            echo "❌ Monorepo imports detected:"
+            echo "$MONOREPO_IMPORTS"
+            exit 1
+          fi
+          
+          # Check for @/domains imports
+          DOMAIN_IMPORTS=$(grep -r "from ['\"]@/domains" src tests examples --include="*.ts" --include="*.tsx" 2>/dev/null || true)
+          if [ -n "$DOMAIN_IMPORTS" ]; then
+            echo "❌ Domain imports detected:"
+            echo "$DOMAIN_IMPORTS"
+            exit 1
+          fi
+          
+          # Check for @/infrastructure imports
+          INFRA_IMPORTS=$(grep -r "from ['\"]@/infrastructure" src tests examples --include="*.ts" --include="*.tsx" 2>/dev/null || true)
+          if [ -n "$INFRA_IMPORTS" ]; then
+            echo "❌ Infrastructure imports detected:"
+            echo "$INFRA_IMPORTS"
+            exit 1
+          fi
+          
+          # Check for @/shared imports
+          SHARED_IMPORTS=$(grep -r "from ['\"]@/shared" src tests examples --include="*.ts" --include="*.tsx" 2>/dev/null || true)
+          if [ -n "$SHARED_IMPORTS" ]; then
+            echo "❌ Shared imports detected:"
+            echo "$SHARED_IMPORTS"
+            exit 1
+          fi
+          
+          # Check for parent directory references (escaping package)
+          PARENT_REFS=$(grep -r "from ['\"]\.\./\.\./\.\." src tests examples --include="*.ts" --include="*.tsx" 2>/dev/null || true)
+          if [ -n "$PARENT_REFS" ]; then
+            echo "❌ Parent directory references detected:"
+            echo "$PARENT_REFS"
+            exit 1
+          fi
+          
+          echo "✅ No monorepo imports detected"
+          echo "✅ Package isolation validated"
+      
+      - name: Validate dependencies
+        run: |
+          echo "🔍 Validating dependencies..."
+          
+          # Check package.json for internal dependencies
+          if grep -q '"@zkim/' package.json 2>/dev/null; then
+            # Allow @zkim-platform but not @zkim/
+            INTERNAL_DEPS=$(grep '"@zkim/' package.json | grep -v "@zkim-platform" || true)
+            if [ -n "$INTERNAL_DEPS" ]; then
+              echo "❌ Internal dependencies detected in package.json:"
+              echo "$INTERNAL_DEPS"
+              exit 1
+            fi
+          fi
+          
+          echo "✅ Dependencies validated"

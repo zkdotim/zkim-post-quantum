@@ -1,0 +1,89 @@
+{
+  "name": "@zkim-platform/post-quantum",
+  "version": "1.0.0",
+  "description": "Production-ready, developer-friendly wrapper for NIST-standardized post-quantum cryptography (ML-KEM-768, ML-DSA-65) with error handling, validation, serialization, and crypto-agility framework",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "zkim-logo.png"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "build:watch": "tsup --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "typecheck": "tsc --noEmit",
+    "example": "tsx examples/basic-usage.ts",
+    "prepublishOnly": "npm run build && npm run test && npm run typecheck",
+    "prepare": "husky || true"
+  },
+  "keywords": [
+    "post-quantum",
+    "cryptography",
+    "ml-kem",
+    "ml-dsa",
+    "fips-203",
+    "fips-204",
+    "nist",
+    "quantum-safe",
+    "quantum-resistant",
+    "key-exchange",
+    "digital-signatures",
+    "crypto-agility",
+    "typescript",
+    "production-ready",
+    "zkim"
+  ],
+  "author": "ZKIM Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zkdotim/zkim-post-quantum.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zkdotim/zkim-post-quantum/issues"
+  },
+  "homepage": "https://github.com/zkdotim/zkim-post-quantum#readme",
+  "dependencies": {
+    "@noble/hashes": "^2.0.1",
+    "@noble/post-quantum": "^0.5.4",
+    "libsodium-wrappers-sumo": "^0.8.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/jest": "^30.0.0",
+    "@types/libsodium-wrappers-sumo": "^0.7.8",
+    "@types/node": "^25.0.3",
+    "@typescript-eslint/eslint-plugin": "^8.52.0",
+    "@typescript-eslint/parser": "^8.52.0",
+    "eslint": "^9.39.2",
+    "husky": "^9.1.7",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
